@@ -4,6 +4,8 @@
 
 A project by Tanvi Kaur.
 
+### [Open StageMap](https://tkaur10.github.io/stagemap/)
+
 ![Three dances drawn as ink, with time running down the page](images/ink-map.png)
 
 Each drawing above is one whole dance. Time runs down the page, and each of the **50,269 dots** is one dancer at one moment. Bigger dots are closer to the audience.
@@ -89,7 +91,9 @@ This is T3 in July 2026. Black is T3's path, and blue is T3 front-center. The au
 
 ## Explore the page
 
-Download this repository (green **Code** button, then **Download ZIP**) and open `index.html` in a browser. It needs no internet and nothing to install.
+**[tkaur10.github.io/stagemap](https://tkaur10.github.io/stagemap/)** works on a computer or a phone. There is nothing to install.
+
+To use it without internet, download this repository (green **Code** button, then **Download ZIP**) and open `index.html`.
 
 | Screen | What it does |
 |---|---|
