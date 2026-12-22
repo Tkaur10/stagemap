@@ -31,7 +31,11 @@ Each drawing above is one whole dance. Time runs down the page, and each of the 
 |---|---|
 | ![Five dancers on stage and the same moment as a map](images/stage-to-map.png) | ![The dancers' paths as threads, blue when front-center](images/threads.png) |
 
-Blue means front-center. The stage pictures are drawings made from the measurements, not photos.
+Blue means front-center. The stage pictures are real moments from the videos, with every face blurred.
+
+![A photo from each dance above a map of where the group stood](images/on-stage.png)
+
+One moment from each dance, above a map of where the whole group stood. Darker blue means more time there.
 
 ## Who holds each part of the stage
 
@@ -160,4 +164,4 @@ All files are plain CSV and open in Excel, Google Sheets, Python or R.
 
 ## Privacy
 
-There are no names, photos or videos of dancers here. Dancers appear only as codes. The videos are private and are not shared.
+Dancers appear only as codes, never by name. Every face in the pictures is blurred, and so is the writing behind the dancers. The dancers' parents gave permission for them to be recorded and included in this project. The full videos are not shared.
