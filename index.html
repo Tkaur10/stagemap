@@ -198,7 +198,14 @@ td:first-child{white-space:nowrap}
 @media (prefers-color-scheme:dark){:root{--thread:#7d7d7d;--thread2:#3b3b3b}}
 .filters[hidden]{display:none}
 body.story{background:var(--surface)}
-body.story footer{display:none}
+body.story .calc{display:none}
+footer p{margin:0}
+.lic{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.lic summary{display:inline-block;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.lic summary::-webkit-details-marker{display:none}
+.lic summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.lic details>div{max-width:680px;padding-top:6px;line-height:1.55}
+.lic details p+p{margin-top:10px}.lic details b{color:var(--ink)}
 #p-story h1,#p-story h2,#p-story h3{font-family:var(--serif);letter-spacing:-.01em;text-wrap:balance}
 .hero{border:0;background:none;text-align:center;max-width:780px;margin:0 auto;padding:44px 0 34px}
 .hero h1{font-size:clamp(35px,5.4vw,62px);line-height:1.06;font-weight:600;margin:0 0 16px}
@@ -331,7 +338,9 @@ body.story footer{display:none}
   <section role="tabpanel" id="p-audit" aria-labelledby="t-audit" hidden></section>
   <section role="tabpanel" id="p-stage" aria-labelledby="t-stage" hidden></section>
   <section role="tabpanel" id="p-data" aria-labelledby="t-data" hidden></section>
-  <footer>Every figure is calculated in this page from one set of measured positions, so the screens always agree.</footer>
+  <footer><p class="calc">Every figure is calculated in this page from one set of measured positions, so the screens always agree.</p>
+    <div class="lic"><p>© 2026 Tanvi Kaur. The code, data and charts are under the MIT License. The photos of dancers are not included and may not be reused.</p>
+    <details><summary>Read the license</summary><div><p><b>MIT License</b></p><p>Copyright (c) 2026 Tanvi Kaur</p><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p><p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p><p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p><p><b>Photos of dancers</b></p><p>The MIT License above does not cover the stage pictures and clips. The dancers' parents gave permission for them to be recorded and included in this project. Please do not copy, edit, share or reuse the photos, or try to identify anyone in them. If you reuse the code, take the photos out first.</p></div></details></div></footer>
 </main>
 <div id="tip" role="status"></div>
 
