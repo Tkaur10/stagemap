@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Copyright (c) 2026 Tanvi Kaur. The code and data on this page are under the MIT License. The photos of dancers are not: please do not copy, edit or reuse them. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StageMap</title>
@@ -289,6 +290,21 @@ body.story footer{display:none}
 #p-story .btns .btn{font:14px system-ui,sans-serif}
 #p-story canvas,.gin{max-width:100%}
 .lh b span.l{left:auto;right:7px}
+
+/* opening finding */
+.hero h1{font-size:clamp(32px,4.7vw,54px)}
+.hero{max-width:860px;padding-bottom:28px}
+.hero p{text-wrap:balance}
+.find{max-width:860px;margin:0 auto}
+.fr{display:grid;grid-template-columns:34px minmax(0,1fr) 62px;gap:12px;align-items:center;margin:8px 0}
+.fr>b{font-size:16px}
+.fr svg{display:block;width:100%;height:40px;border-radius:3px}
+.fr output{font-size:26px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-align:right}
+.fx{margin:0;height:18px}.fx div{position:relative;height:100%}.fx i{position:absolute;font-style:normal;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.find .cred{margin:10px auto 0;text-align:center}
+.find .cred b{color:var(--ink)}
+.txt.ctr{text-align:center;margin:84px auto 32px}
+@media (max-width:759px){.fr{grid-template-columns:26px minmax(0,1fr) 50px;gap:8px}.fr svg{height:34px}.fr output{font-size:21px}.txt.ctr{margin-top:60px}}
 </style>
 </head>
 <body class="story">
@@ -459,11 +475,11 @@ function play(){if(S.playing)return stop();playing('Pause');const next=()=>{S.fo
 function drawStage(){
   stop();NEW=restage();
   const n=D.K.length-1,F=D.forms,ra=ranked(shares(D.orig)),b=shares(NEW),rb=ranked(b),bm=Object.fromEntries(b.map(d=>[d.k,d.share])),top=Math.max(ra[0].share,rb[0].share)*1.08,x=v=>v/top*100;if(!S.rs)S.rs=ra[n].k;
-  $('#p-stage').innerHTML=`<h1>Swapping places could lift the least-seen dancer from ${pct(ra[n].share)} to ${pct(rb[n].share)}</h1>
+  $('#p-stage').innerHTML=`<h1>Swapping places could lift the least-seen dancer from ${pct(ra[n].share)} to ${pct(bm[ra[n].k])}</h1>
   <p class="lede">${D.date}. This is a what-if. The ${F.length} formations and the music stay the same. At each formation, the front-center spots go to the dancers who have had the least time there so far.</p>
   <div class="tiles">
-    ${tile('Least front-center time',`${pct(ra[n].share)} → ${pct(rb[n].share)}`,`${ra[n].k} before, ${rb[n].k} after`)}
-    ${tile('Most front-center time',`${pct(ra[0].share)} → ${pct(rb[0].share)}`,`${ra[0].k} before, ${rb[0].k} after`)}
+    ${tile(`${ra[n].k}, who had the least`,`${pct(ra[n].share)} → ${pct(bm[ra[n].k])}`,'front-center time, before and after')}
+    ${tile(`${ra[0].k}, who had the most`,`${pct(ra[0].share)} → ${pct(bm[ra[0].k])}`,'front-center time, before and after')}
     ${tile('Average sideways move',`${walkAvg(D.orig).toFixed(1)} → ${walkAvg(NEW).toFixed(1)}`,'stage columns, between formations')}
   </div>
   <div class="card"><h2>Formation player</h2><p class="sub">Seen from above. Blue dancers are front-center. A dashed ring means hidden behind someone.</p>
@@ -870,10 +886,24 @@ function drawIf(){
     ribbons(c,th,{t0:0,t1:d.total,x:X,y:Y,w:wide()?.85:.62,on:cssv('--accent'),own:cssv('--ink'),off:cssv('--thread2'),who:WI.who,calm:1,step:2})});
 }
 
+/* ---------- the opening: the most and least seen dancers of one dance, on one clock ---------- */
+const FIND=(()=>{const m=ranked(original(JULY,0));return[m[0],m[m.length-1]].map(o=>({k:o.k,s:o.share*JULY.T}))})();
+function find(){
+  const th=threads(JULY),x=t=>t/JULY.total*1000;
+  return FIND.map(o=>{const on=th.L[JULY.K.indexOf(o.k)].on,R=[];let a=-1;for(let i=0;i<=th.N;i++){const y=i<th.N&&on[i]&&(a<0||th.T[i]-th.T[i-1]<.15);if(y){if(a<0)a=i}else if(a>=0){R.push([th.T[a],th.T[i-1]+.1]);a=i<th.N&&on[i]?i:-1}}
+    return`<div class="fr"><b>${o.k}</b><svg viewBox="0 0 1000 40" preserveAspectRatio="none" role="img" aria-label="${o.k} was front-center for ${mm(o.s)} of the dance"><rect width="1000" height="40" fill="var(--seg)"/><g class="fw">${R.map(([p,q])=>`<rect x="${x(p).toFixed(1)}" width="${(x(q)-x(p)).toFixed(1)}" height="40" fill="var(--accent)"/>`).join('')}</g></svg><output data-s="${R.map(r=>r.map(v=>v.toFixed(1)).join('-')).join()}">${mm(o.s)}</output></div>`}).join('')+`<div class="fr fx"><span></span><div>${Array.from({length:Math.floor(JULY.total/60)+1},(_,t)=>`<i style="left:${t*60/JULY.total*100}%">${t}:00</i>`).join('')}</div><span></span></div>`;
+}
+function playFind(){      /* the dance runs once, fast, and both clocks count up */
+  if(calm.matches)return;const rows=[...document.querySelectorAll('#find .fr:not(.fx)')].map((e,i)=>({g:e.querySelector('.fw'),o:e.querySelector('output'),r:e.querySelector('output').dataset.s.split(',').map(v=>v.split('-').map(Number)),s:FIND[i].s}));let t0=0;
+  const step=n=>{t0||=n;const p=Math.min(1,(n-t0)/4200),t=p*JULY.total;rows.forEach(q=>{q.g.style.clipPath=p<1?`inset(0 ${(100-p*100).toFixed(2)}% 0 0)`:'none';const all=q.r.reduce((a,[u,v])=>a+v-u,0),now=q.r.reduce((a,[u,v])=>a+Math.max(0,Math.min(v,t)-u),0);q.o.textContent=mm(p<1?now/all*q.s:q.s)});if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+}
+
 /* ---------- the page ---------- */
 function drawStory(){
   const s=$('#p-story'),T=JULY.T,fc=sum(original(JULY,0))*T;
-  s.innerHTML=`<header class="hero"><h1>A map of every moment on stage</h1><p>Three dances, read by a computer ten times a second and drawn as ink. Each of the ${DOTS.toLocaleString('en-US')} dots is one dancer at one moment.</p></header>
+  s.innerHTML=`<header class="hero"><h1>One dancer got two minutes in the center. Another got six seconds.</h1><p>Same dance, same stage. StageMap follows every dancer through three dances to see who gets the center, and whether luck could explain it.</p></header>
+  <div class="find" id="find">${find()}<p class="cred">July 2026, five dancers. Blue marks each moment these two were <b>front-center</b>: in the middle third of the stage and the front half of the group.</p></div>
+  <div class="txt ctr"><h2>A map of every moment on stage</h2><p>Three dances, read by a computer ten times a second and drawn as ink. Each of the ${DOTS.toLocaleString('en-US')} dots is one dancer at one moment.</p></div>
   <div class="ink" id="ink">${DATA.map((d,i)=>`<figure><figcaption><b>${d.date}</b><span>${cap(d.word)} dancers</span></figcaption><div class="pc"><canvas role="img" aria-label="${d.date}: the side to side path of ${d.word} dancers over ${mm(d.total)}, drawn as dots with time running down"></canvas><canvas class="lens" hidden aria-hidden="true"></canvas></div><button class="lk-b" data-poster="${i}">Save as a picture</button></figure>`).join('')}</div>
   <p class="cred">Time runs down the page. Left and right are the audience's left and right. Bigger dots are closer to the audience. A break means dancers were changing places or the view was blocked. Point at a drawing to look closer.</p>
   <div class="txt"><h2>Follow one dance</h2><p>Keep scrolling to see how a dance turns into a drawing.</p></div>
@@ -926,7 +956,7 @@ document.addEventListener('pointermove',e=>{const el=e.target.closest?.('[data-a
 document.addEventListener('focusin',e=>{const el=e.target.closest('[data-a]');if(el){const r=el.getBoundingClientRect();tipOn(el,r.left+40,r.bottom-12)}});
 document.addEventListener('focusout',()=>tip.style.opacity=0);
 drawAll();
-drawStory();
+drawStory();playFind();
 </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # StageMap
 
-**Who gets the center of the stage?** StageMap turns dance videos into maps and data.
+**In one dance, one dancer got two minutes in the center. Another got six seconds.** StageMap turns dance videos into maps and data to show who gets the center of the stage, and whether luck could explain it.
 
 A project by Tanvi Kaur.
 
@@ -16,12 +16,12 @@ Each drawing above is one whole dance. Time runs down the page, and each of the 
 |---|---|---|---|---|---|---|
 | June 2025 | 6 | 4:55 | 19 | **63%** | 33% | about 2 in 100 |
 | October 2025 | 7 | 5:24 | 26 | **51%** | 29% | about 66 in 100 |
-| July 2026 | 5 | 4:21 | 33 | **77%** | 40% | about 1 in 10,000 |
+| July 2026 | 5 | 4:21 | 33 | **77%** | 40% | fewer than 1 in 1,000 |
 
 - **In July 2026, two of five dancers held 77% of the front-center time.** Luck almost never gives a split that uneven.
 - **October 2025 is different.** Its split is one that luck could easily give.
 - **Being in front is not the same as being front-center.** In June 2025, S5 was in the front row 50% of the time but front-center only 10%.
-- **The center could be shared.** Keeping every July formation but trading who stands where lifts the least-seen dancer from 3% to 26%.
+- **The center could be shared.** Keeping every July formation but trading who stands where lifts the least-seen dancer, T3, from 3% to 26%.
 
 **Front-center** means the middle third of the stage, in the half of the group closest to the audience. More than one dancer can be there at once.
 
@@ -165,3 +165,9 @@ All files are plain CSV and open in Excel, Google Sheets, Python or R.
 ## Privacy
 
 Dancers appear only as codes, never by name. Every face in the pictures is blurred, and so is the writing behind the dancers. The dancers' parents gave permission for them to be recorded and included in this project. The full videos are not shared.
+
+## License
+
+The code, data files and charts are under the [MIT License](LICENSE). Anyone can use them, as long as they keep the credit to Tanvi Kaur.
+
+The photos of dancers are **not** included in that license. Please do not copy, edit or reuse them. See [LICENSE-PHOTOS.md](LICENSE-PHOTOS.md).
